@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You Matter 💙</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .chat-container {
+      width: 90%;
+      max-width: 500px;
+      height: 90%;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .bubble {
+      max-width: 75%;
+      padding: 12px 18px;
+      border-radius: 20px;
+      margin: 10px 0;
+      font-size: 16px;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.8s forwards;
+    }
+
+    .her {
+      align-self: flex-start;
+      background: #3b4a69;
+      border-bottom-left-radius: 5px;
+    }
+
+    .you {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      border-bottom-right-radius: 5px;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .final {
+      align-self: center;
+      background: #ffd369;
+      color: #2c2c2c;
+      font-weight: bold;
+      font-size: 18px;
+      border-radius: 30px;
+      margin-top: 20px;
+      text-align: center;
+      padding: 14px 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container" id="chat"></div>
+
+  <script>
+    const chat = document.getElementById("chat");
+
+    const messages = [
+      { text: "Sometimes I feel like disappearing would be easier…", sender: "her" },
+      { text: "But your presence is a light someone else is waiting for—even if you can’t see it yet 🌟", sender: "you" },
+      { text: "What if no one truly cares about me?", sender: "her" },
+      { text: "There are people who would break if you were gone. Your life touches more hearts than you realize 💙", sender: "you" },
+      { text: "Ending it all feels like the only escape from this pain…", sender: "her" },
+      { text: "Suicide doesn’t end pain—it just passes it on to those who love you. And your story isn’t done yet 📖", sender: "you" },
+      { text: "But I feel so weak carrying all this…", sender: "her" },
+      { text: "Even strong people stumble. It doesn’t mean you’re weak—it means you’re human. And humans heal 🌱", sender: "you" },
+      { text: "So please remember this:", sender: "you" },
+      { text: "You matter. Your smile matters. Your future matters. And the world is better with you in it 💛", sender: "you", final: true }
+    ];
+
+    let i = 0;
+    function showMessage() {
+      if (i >= messages.length) return;
+
+      const msg = document.createElement("div");
+      msg.classList.add("bubble", messages[i].sender);
+      msg.textContent = messages[i].text;
+
+      if (messages[i].final) {
+        msg.classList.add("final");
+      }
+
+      chat.appendChild(msg);
+      chat.scrollTop = chat.scrollHeight;
+      i++;
+
+      setTimeout(showMessage, 2500); // Delay between messages
+    }
+
+    showMessage();
+  </script>
+</body>
+</html>
